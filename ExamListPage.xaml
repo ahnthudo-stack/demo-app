@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="appBLXgiaothong.ExamListPage"
+             Title="Thi theo bộ đề">
+
+    <VerticalStackLayout Padding="16" Spacing="12">
+        <Label Text="Thi theo bộ đề" Style="{StaticResource TitleLabel}" />
+
+        <Frame Style="{StaticResource CardFrame}">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Chọn hạng bằng" FontAttributes="Bold" />
+                <Picker x:Name="LicensePicker" SelectedIndexChanged="OnLicenseChanged" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <Label Text="Danh sách đề" Style="{StaticResource SectionLabel}" />
+
+        <ActivityIndicator x:Name="LoadingIndicator" IsVisible="False" IsRunning="False" />
+        <Label x:Name="EmptyLabel"
+               Text="Chưa có bộ đề cho hạng bằng này."
+               Style="{StaticResource HintLabel}"
+               IsVisible="False" />
+
+        <CollectionView x:Name="ExamList" SelectionMode="Single" SelectionChanged="OnExamSelected">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Style="{StaticResource CardFrame}" Margin="0,6">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding Title}" FontAttributes="Bold" />
+                            <Label Text="{Binding Meta}" FontSize="12" TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="Xem lịch sử thi" Style="{StaticResource OutlineButton}" Clicked="OnHistoryClicked" />
+    </VerticalStackLayout>
+</ContentPage>
+

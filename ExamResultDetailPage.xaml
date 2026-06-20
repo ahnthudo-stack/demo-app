@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="appBLXgiaothong.ExamResultDetailPage"
+             Title="Kết quả">
+
+    <VerticalStackLayout Padding="16" Spacing="12">
+        <Label x:Name="HeaderLabel" Text="Kết quả" Style="{StaticResource TitleLabel}" />
+        <Label x:Name="MetaLabel" Text="..." Style="{StaticResource HintLabel}" />
+        <Label x:Name="WrongSummaryLabel" Text="..." Style="{StaticResource HintLabel}" />
+        <Button x:Name="RedoWrongButton"
+                Text="Làm lại các câu sai"
+                Style="{StaticResource OutlineButton}"
+                Clicked="OnRedoWrongClicked"
+                IsVisible="False" />
+        <HorizontalStackLayout Spacing="8">
+            <Label Text="Review sai" VerticalOptions="Center" />
+            <Switch x:Name="WrongOnlySwitch" Toggled="OnWrongOnlyToggled" />
+        </HorizontalStackLayout>
+        <Grid x:Name="WrongNavPanel" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8" IsVisible="False">
+            <Button Text="Câu trước sai" Style="{StaticResource SecondaryButton}" Clicked="OnPrevWrongClicked" />
+            <Label x:Name="WrongNavStatusLabel" Grid.Column="1" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" TextColor="Gray" />
+            <Button Grid.Column="2" Text="Câu sau sai" Style="{StaticResource SecondaryButton}" Clicked="OnNextWrongClicked" />
+        </Grid>
+
+        <CollectionView x:Name="DetailList" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Style="{StaticResource CardFrame}" Margin="0,6">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="{Binding QuestionIdText}" FontAttributes="Bold" />
+                            <Label Text="{Binding QuestionContent}" LineBreakMode="WordWrap" />
+                            <Label Text="{Binding StatusText}" TextColor="{Binding StatusColor}" />
+                            <Label Text="{Binding CorrectAnswerText}" FontSize="12" TextColor="{StaticResource Success}" LineBreakMode="WordWrap" />
+                            <Label Text="{Binding Explanation}" Style="{StaticResource HintLabel}" LineBreakMode="WordWrap" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>
+

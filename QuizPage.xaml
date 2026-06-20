@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="appBLXgiaothong.MainPage"
+             BackgroundColor="#F0F2F5">
+
+    <Grid RowDefinitions="Auto, Auto, *, Auto" Padding="0">
+
+        <!-- 1. Thanh tiêu đề (Header) -->
+        <BoxView Grid.Row="0" Color="#2196F3" HeightRequest="60" />
+        <Label Grid.Row="0" Text="ÔN THI GIẤY PHÉP LÁI XE" 
+               TextColor="White" FontSize="18" FontAttributes="Bold"
+               HorizontalOptions="Center" VerticalOptions="Center" />
+
+        <!-- 2. Thanh tiến độ (Progress) -->
+        <VerticalStackLayout Grid.Row="1" Padding="20,10">
+            <Grid ColumnDefinitions="*, Auto">
+                <Label x:Name="lblStatus" Text="Câu hỏi 1/30" TextColor="#666" FontSize="14" />
+                <Label Grid.Column="1" Text="Thời gian: 15:00" TextColor="#F44336" FontAttributes="Bold" />
+            </Grid>
+            <ProgressBar x:Name="progressExam" Progress="0.1" ProgressColor="#2196F3" Margin="0,5" />
+        </VerticalStackLayout>
+
+        <!-- 3. Nội dung câu hỏi (Main Content) -->
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout Padding="20" Spacing="15">
+
+                <!-- Thẻ chứa câu hỏi và ảnh -->
+                <Border StrokeShape="RoundRectangle 15" StrokeThickness="0" BackgroundColor="White" Padding="20">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,2" Opacity="0.1" Radius="5" />
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="15">
+                        <Label x:Name="lblQuestion" 
+                               Text="Biển nào báo hiệu 'Giao nhau với đường ưu tiên'?" 
+                               FontSize="18" FontAttributes="Bold" TextColor="#333"
+                               HorizontalTextAlignment="Center" LineHeight="1.2" />
+
+                        <Image x:Name="imgSign" 
+                               Source="dotnet_bot.png"
+                               HeightRequest="180" Aspect="AspectFit"
+                               HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Danh sách đáp án -->
+                <VerticalStackLayout Spacing="10">
+                    <Button x:Name="btnAns1" Text="Đáp án 1: Biển 1" 
+                            Clicked="OnAnswerClicked" Style="{StaticResource AnswerButtonStyle}" />
+                    <Button x:Name="btnAns2" Text="Đáp án 2: Biển 2" 
+                            Clicked="OnAnswerClicked" Style="{StaticResource AnswerButtonStyle}" />
+                    <Button x:Name="btnAns3" Text="Đáp án 3: Biển 3" 
+                            Clicked="OnAnswerClicked" Style="{StaticResource AnswerButtonStyle}" />
+                    <Button x:Name="btnAns4" Text="Đáp án 4: Cả 3 biển" 
+                            Clicked="OnAnswerClicked" Style="{StaticResource AnswerButtonStyle}" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- 4. Thanh điều hướng (Bottom Navigation) -->
+        <Grid Grid.Row="3" ColumnDefinitions="*, *" Padding="20" BackgroundColor="White">
+            <Button Text="CÂU TRƯỚC" Clicked="OnPreviousClicked"
+                    BackgroundColor="Transparent" BorderColor="#2196F3" BorderWidth="1"
+                    TextColor="#2196F3" CornerRadius="25" HeightRequest="45" Margin="5" />
+
+            <Button Grid.Column="1" Text="CÂU TIẾP THEO" Clicked="OnNextClicked"
+                    BackgroundColor="#2196F3" TextColor="White" 
+                    CornerRadius="25" HeightRequest="45" Margin="5" />
+        </Grid>
+    </Grid>
+
+    <!-- Định nghĩa Style dùng chung cho các nút đáp án -->
+    <ContentPage.Resources>
+        <Style x:Key="AnswerButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="TextColor" Value="#333" />
+            <Setter Property="BorderColor" Value="#DDD" />
+            <Setter Property="BorderWidth" Value="1" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="15" />
+            <Setter Property="HorizontalOptions" Value="Fill" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal" />
+                        <VisualState x:Name="Pressed">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="#E3F2FD" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+    </ContentPage.Resources>
+
+</ContentPage>

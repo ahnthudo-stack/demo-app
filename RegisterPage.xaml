@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="appBLXgiaothong.RegisterPage"
+             NavigationPage.HasNavigationBar="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+            <Button Text="← Quay lại"
+                    HorizontalOptions="Start"
+                    Style="{StaticResource SecondaryButton}"
+                    Clicked="OnBackClicked" />
+            <Label Text="Đăng ký" Style="{StaticResource TitleLabel}" HorizontalOptions="Center"/>
+            <Label Text="Tạo tài khoản để đồng bộ lịch sử làm bài." Style="{StaticResource HintLabel}" HorizontalTextAlignment="Center"/>
+
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="12">
+                    <Entry x:Name="regEmail"
+                           Placeholder="Username (có thể nhập email)"
+                           Keyboard="Default" />
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <Entry x:Name="regPassword"
+                               Grid.Column="0"
+                               Placeholder="Mật khẩu"
+                               IsPassword="True" />
+                        <Button x:Name="btnToggleRegPassword"
+                                Grid.Column="1"
+                                Text="Hiện"
+                                Style="{StaticResource SecondaryButton}"
+                                WidthRequest="72"
+                                HeightRequest="44"
+                                Clicked="OnToggleRegPasswordClicked" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <Entry x:Name="regConfirmPassword"
+                               Grid.Column="0"
+                               Placeholder="Xác nhận mật khẩu"
+                               IsPassword="True" />
+                        <Button x:Name="btnToggleRegConfirm"
+                                Grid.Column="1"
+                                Text="Hiện"
+                                Style="{StaticResource SecondaryButton}"
+                                WidthRequest="72"
+                                HeightRequest="44"
+                                Clicked="OnToggleRegConfirmClicked" />
+                    </Grid>
+
+                    <Button Text="Tạo tài khoản" Style="{StaticResource PrimaryButton}" Clicked="OnRegisterClicked" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="6">
+                <Label Text="Đã có tài khoản?" Style="{StaticResource HintLabel}" />
+                <Label Text="Đăng nhập" TextColor="{StaticResource Primary}" FontAttributes="Bold">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnBackToLoginClicked" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

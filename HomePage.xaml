@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="appBLXgiaothong.HomePage"
+             Title="Dashboard"
+             Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            <!-- 1. Header: Lời chào -->
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Xin chào," FontSize="16" TextColor="{StaticResource Gray500}" />
+                <Label x:Name="EmailLabel" Text="..." FontSize="24" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+            </VerticalStackLayout>
+
+            <!-- 2. Progress: Tiến độ -->
+            <Frame Style="{StaticResource CardFrame}" HasShadow="False" BackgroundColor="{StaticResource Surface}">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label Text="Tiến độ ôn tập" FontAttributes="Bold" />
+                        <Label Text="45%" Grid.Column="1" TextColor="{StaticResource Primary}" FontAttributes="Bold" />
+                    </Grid>
+                    <ProgressBar Progress="0.45" ProgressColor="{StaticResource Primary}" HeightRequest="8" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label Text="Nội dung học" Style="{StaticResource SectionLabel}" />
+            <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto" ColumnSpacing="15" RowSpacing="15">
+
+                <!-- Học lý thuyết -->
+                <Frame Grid.Row="0" Grid.Column="0" Style="{StaticResource CardFrame}" Padding="12" BackgroundColor="{StaticResource TopicTheoryBg}">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTheoryClicked" />
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="5">
+                        <Image Source="ic_theory.svg" HeightRequest="42" WidthRequest="42" HorizontalOptions="Center" />
+                        <Label Text="Học lý thuyết" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{StaticResource TopicTheoryText}" />
+                        <Label Text="Câu hỏi lý thuyết" FontSize="12" TextColor="{StaticResource Gray500}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Thi theo bộ đề -->
+                <Frame Grid.Row="0" Grid.Column="1" Style="{StaticResource CardFrame}" Padding="12" BackgroundColor="{StaticResource TopicQuestionBg}">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnExamSetClicked" />
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="5">
+                        <Image Source="ic_exam.svg" HeightRequest="42" WidthRequest="42" HorizontalOptions="Center" />
+                        <Label Text="Thi theo bộ đề" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{StaticResource TopicQuestionText}" />
+                        <Label Text="Làm đề hoàn chỉnh" FontSize="12" TextColor="{StaticResource Gray500}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Biển báo -->
+                <Frame Grid.Row="1" Grid.Column="0" Style="{StaticResource CardFrame}" Padding="12" BackgroundColor="{StaticResource TopicSignsBg}">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSignsClicked" />
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="5">
+                        <Image Source="ic_signs.svg" HeightRequest="42" WidthRequest="42" HorizontalOptions="Center" />
+                        <Label Text="Biển báo" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{StaticResource TopicSignsText}" />
+                        <Label Text="Tra cứu theo nhóm" FontSize="12" TextColor="{StaticResource Gray500}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Sa hình -->
+                <Frame Grid.Row="1" Grid.Column="1" Style="{StaticResource CardFrame}" Padding="12" BackgroundColor="{StaticResource TopicSituationBg}">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSituationsClicked" />
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="5">
+                        <Image Source="ic_situation.svg" HeightRequest="42" WidthRequest="42" HorizontalOptions="Center" />
+                        <Label Text="Sa hình" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{StaticResource TopicSituationText}" />
+                        <Label Text="Tình huống mô phỏng" FontSize="12" TextColor="{StaticResource Gray500}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+
+            <Label Text="Luyện nhanh câu hỏi" Style="{StaticResource SectionLabel}" />
+            <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto" ColumnSpacing="15" RowSpacing="15">
+                <!-- Câu điểm liệt -->
+                <Frame Grid.Row="0" Grid.Column="0" Style="{StaticResource CardFrame}" Padding="12" BackgroundColor="{StaticResource TopicQuestionBg}">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCriticalClicked" />
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="5">
+                        <Image Source="ic_question_bank.svg" HeightRequest="40" WidthRequest="40" HorizontalOptions="Center" />
+                        <Label Text="Câu điểm liệt" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{StaticResource Danger}" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Câu sai -->
+                <Frame Grid.Row="0" Grid.Column="1" Style="{StaticResource CardFrame}" Padding="12" BackgroundColor="{StaticResource TopicQuestionBg}">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnWrongQuestionsClicked" />
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="5">
+                        <Image Source="ic_question_bank.svg" HeightRequest="40" WidthRequest="40" HorizontalOptions="Center" />
+                        <Label Text="Câu sai" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{StaticResource TopicQuestionText}" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Mẹo ghi nhớ -->
+                <Frame Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource CardFrame}" Padding="12">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTipsClicked" />
+                    </Frame.GestureRecognizers>
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="15">
+                        <Label Text="💡" FontSize="30" VerticalOptions="Center" />
+                        <Label Text="Mẹo ghi nhớ nhanh" FontAttributes="Bold" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Frame>
+            </Grid>
+
+            <!-- Nút Thi ngay -->
+            <Frame Padding="16" CornerRadius="15" HasShadow="True" BackgroundColor="{StaticResource Primary}">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnExamSetClicked" />
+                </Frame.GestureRecognizers>
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="15">
+                    <Label Text="🎯" FontSize="40" />
+                    <Label Text="THI THEO BỘ ĐỀ NGAY" FontAttributes="Bold" FontSize="18" TextColor="White" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Frame>
+
+            <Button Text="Tài khoản" Style="{StaticResource OutlineButton}" Clicked="OnAccountClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

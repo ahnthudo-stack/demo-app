@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="appBLXgiaothong.AdminPage"
+             Title="Quản trị hệ thống">
+    <Grid Padding="16" RowDefinitions="Auto,Auto,*,Auto" RowSpacing="10">
+        <Label Text="Quản trị hệ thống" Style="{StaticResource TitleLabel}" />
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="8">
+            <Button x:Name="UsersTabButton" Text="Người dùng" Style="{StaticResource PrimaryButton}" Clicked="OnUsersTabClicked" />
+            <Button x:Name="AuditTabButton" Grid.Column="1" Text="Audit logs" Style="{StaticResource SecondaryButton}" Clicked="OnAuditTabClicked" />
+        </Grid>
+
+        <Grid Grid.Row="2">
+            <VerticalStackLayout x:Name="UsersPanel" Spacing="8">
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                    <SearchBar x:Name="SearchUsers"
+                               Placeholder="Tìm username/email/họ tên"
+                               TextChanged="OnUsersSearchTextChanged"
+                               SearchButtonPressed="OnSearchPressed" />
+                    <Button Grid.Column="1" Text="Tải lại" Style="{StaticResource OutlineButton}" Clicked="OnReloadClicked" />
+                    <Button Grid.Column="2" Text="Tạo user" Style="{StaticResource PrimaryButton}" Clicked="OnCreateUserClicked" />
+                </Grid>
+
+                <Grid ColumnDefinitions="*,*,Auto" ColumnSpacing="8">
+                    <Picker x:Name="RoleFilterPicker" Title="Lọc role" SelectedIndexChanged="OnUserFilterChanged">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Tất cả role</x:String>
+                                <x:String>admin</x:String>
+                                <x:String>student</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                    <Picker x:Name="StatusFilterPicker" Grid.Column="1" Title="Lọc trạng thái" SelectedIndexChanged="OnUserFilterChanged">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Tất cả trạng thái</x:String>
+                                <x:String>Đang hoạt động</x:String>
+                                <x:String>Đã khóa</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                    <Picker x:Name="UsersPageSizePicker" Grid.Column="2" Title="Size" WidthRequest="110" SelectedIndexChanged="OnUsersPageSizeChanged">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>20</x:String>
+                                <x:String>50</x:String>
+                                <x:String>100</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                </Grid>
+
+                <CollectionView x:Name="UsersCollection" SelectionMode="None" EmptyView="Không có dữ liệu người dùng">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Style="{StaticResource CardFrame}" Margin="0,0,0,8">
+                                <VerticalStackLayout Spacing="8">
+                                    <Label Text="{Binding RowText}" FontSize="11" TextColor="Gray" />
+                                    <Label Text="{Binding Header}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Meta}" FontSize="12" TextColor="Gray" />
+                                    <Label Text="{Binding StatusText}" FontSize="12" TextColor="{Binding StatusColor}" />
+                                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6">
+                                        <Button Text="{Binding RoleButtonText}"
+                                                FontSize="12"
+                                                Clicked="OnToggleRoleClicked"
+                                                CommandParameter="{Binding Id}" />
+                                        <Button Grid.Column="1"
+                                                Text="{Binding ActiveButtonText}"
+                                                FontSize="12"
+                                                Clicked="OnToggleActiveClicked"
+                                                CommandParameter="{Binding Id}" />
+                                        <Button Grid.Column="2"
+                                                Text="Reset mật khẩu"
+                                                FontSize="12"
+                                                Clicked="OnResetPasswordClicked"
+                                                CommandParameter="{Binding Id}" />
+                                    </Grid>
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout x:Name="AuditPanel" Spacing="8" IsVisible="False">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <SearchBar x:Name="SearchAudit"
+                               Placeholder="Lọc event type (vd: users.update-role)"
+                               TextChanged="OnAuditSearchTextChanged"
+                               SearchButtonPressed="OnAuditSearchPressed" />
+                    <Button Grid.Column="1" Text="Tải lại" Style="{StaticResource OutlineButton}" Clicked="OnAuditReloadClicked" />
+                </Grid>
+
+                <Grid ColumnDefinitions="Auto,*">
+                    <Picker x:Name="AuditPageSizePicker" Title="Page size" WidthRequest="110" SelectedIndexChanged="OnAuditPageSizeChanged">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>20</x:String>
+                                <x:String>50</x:String>
+                                <x:String>100</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                </Grid>
+
+                <CollectionView x:Name="AuditCollection" SelectionMode="None" EmptyView="Không có audit log">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Style="{StaticResource CardFrame}" Margin="0,0,0,8">
+                                <VerticalStackLayout Spacing="6">
+                                    <Label Text="{Binding RowText}" FontSize="11" TextColor="Gray" />
+                                    <Label Text="{Binding EventType}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Message}" FontSize="12" />
+                                    <Label Text="{Binding Meta}" FontSize="11" TextColor="Gray" />
+                                    <Label Text="{Binding SuccessText}" FontSize="11" TextColor="{Binding SuccessColor}" />
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </Grid>
+
+        <Grid Grid.Row="3" ColumnDefinitions="Auto,Auto,*,Auto,Auto" ColumnSpacing="6">
+            <Button x:Name="FirstPageButton" Text="Đầu" Clicked="OnFirstPageClicked" />
+            <Button x:Name="PrevPageButton" Grid.Column="1" Text="Trước" Clicked="OnPrevPageClicked" />
+            <Label x:Name="FooterLabel" Grid.Column="2" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" TextColor="Gray" />
+            <Button x:Name="NextPageButton" Grid.Column="3" Text="Sau" Clicked="OnNextPageClicked" />
+            <Button x:Name="LastPageButton" Grid.Column="4" Text="Cuối" Clicked="OnLastPageClicked" />
+        </Grid>
+
+        <Grid x:Name="LoadingOverlay" Grid.RowSpan="4" IsVisible="False" BackgroundColor="#66000000">
+            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="10" Padding="16" BackgroundColor="White">
+                <ActivityIndicator IsRunning="True" Color="{StaticResource Primary}" />
+                <Label Text="Đang tải dữ liệu..." TextColor="{StaticResource Primary}" />
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

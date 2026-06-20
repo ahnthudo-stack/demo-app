@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="appBLXgiaothong.SignsPage"
+             Title="Biển báo">
+
+    <VerticalStackLayout Padding="16" Spacing="12">
+        <Label Text="Tra cứu biển báo" Style="{StaticResource TitleLabel}" />
+
+        <Frame Style="{StaticResource CardFrame}">
+            <VerticalStackLayout Spacing="10">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <Entry x:Name="KeywordEntry" Placeholder="Từ khóa (ví dụ: cấm, tốc độ...)" Completed="OnSearchCompleted" />
+                    <Button Grid.Column="1" Text="Tìm" Style="{StaticResource PrimaryButton}" Clicked="OnSearchClicked" />
+                </Grid>
+                <Picker x:Name="CategoryPicker" Title="Loại biển báo" SelectedIndexChanged="OnCategoryChanged" />
+                <Label Text="Mẹo: nhập từ khóa ngắn (vd: “cấm”, “tốc độ”, “dừng”)." Style="{StaticResource HintLabel}" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <Label x:Name="ResultMetaLabel" Text="..." Style="{StaticResource HintLabel}" />
+
+        <CollectionView x:Name="SignsList" SelectionMode="None" EmptyView="Không tìm thấy biển báo phù hợp.">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Style="{StaticResource CardFrame}" Margin="0,6">
+                        <Grid ColumnDefinitions="88,*" ColumnSpacing="12">
+                            <Frame Padding="4" CornerRadius="10" BorderColor="{StaticResource Gray200}" HasShadow="False" WidthRequest="88" HeightRequest="88">
+                                <Image Source="{Binding ImageSource}" Aspect="AspectFit" IsVisible="{Binding HasImage}">
+                                    <Image.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnSignImageTapped" CommandParameter="{Binding ImageSource}" />
+                                    </Image.GestureRecognizers>
+                                </Image>
+                            </Frame>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                <Label Text="{Binding DisplayTitle}" FontAttributes="Bold" LineBreakMode="WordWrap" />
+                                <Label Text="{Binding CategoryName}" FontSize="12" TextColor="{StaticResource Gray500}" />
+                                <Label Text="{Binding ShortDescription}" FontSize="12" TextColor="#444" LineBreakMode="WordWrap" MaxLines="3" />
+                                <Label Text="Chạm vào ảnh để phóng to" FontSize="11" TextColor="{StaticResource Gray500}" IsVisible="{Binding HasImage}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>
+

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="appBLXgiaothong.ImagePreviewPage"
+             Title="Xem ảnh">
+
+    <Grid x:Name="PreviewContainer" BackgroundColor="Black">
+        <ScrollView x:Name="ImageScroll"
+                    Orientation="Both"
+                    HorizontalScrollBarVisibility="Always"
+                    VerticalScrollBarVisibility="Always">
+            <Image x:Name="PreviewImage"
+                   Aspect="AspectFit"
+                   BackgroundColor="Black">
+                <Image.GestureRecognizers>
+                    <PinchGestureRecognizer PinchUpdated="OnPinchUpdated" />
+                    <PanGestureRecognizer PanUpdated="OnPanUpdated" />
+                    <TapGestureRecognizer NumberOfTapsRequired="2" Tapped="OnDoubleTapped" />
+                </Image.GestureRecognizers>
+            </Image>
+        </ScrollView>
+
+        <Button Text="Đóng"
+                Clicked="OnCloseClicked"
+                HorizontalOptions="End"
+                VerticalOptions="Start"
+                Margin="12"
+                BackgroundColor="#66000000"
+                TextColor="White" />
+    </Grid>
+</ContentPage>
+

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="appBLXgiaothong.ExamSessionPage"
+             Title="Làm bài">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,8">
+            <Label x:Name="StatusLabel" Text="Câu 1/1" FontAttributes="Bold" />
+            <Label x:Name="TimerLabel" Grid.Column="1" Text="--:--" TextColor="{StaticResource Danger}" FontAttributes="Bold" />
+        </Grid>
+
+        <!-- NOTE: Do NOT wrap CollectionView in ScrollView, it breaks selection/taps -->
+        <CollectionView x:Name="AnswersList" Grid.Row="1" SelectionMode="Single" SelectionChanged="OnAnswerSelected">
+            <CollectionView.Header>
+                <VerticalStackLayout Spacing="12">
+                    <Label x:Name="QuestionLabel" Text="..." FontSize="16" FontAttributes="Bold" />
+                    <Image x:Name="QuestionImage" IsVisible="False" HeightRequest="180" Aspect="AspectFit">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnQuestionImageTapped" />
+                        </Image.GestureRecognizers>
+                    </Image>
+                </VerticalStackLayout>
+            </CollectionView.Header>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Style="{StaticResource CardFrame}" Margin="0,6">
+                        <Label Text="{Binding Content}" />
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,*,*" ColumnSpacing="10" Margin="0,10,0,0">
+            <Button Text="Trước" Style="{StaticResource SecondaryButton}" Clicked="OnPrevClicked" />
+            <Button Grid.Column="1" Text="Nộp bài" Style="{StaticResource PrimaryButton}" Clicked="OnSubmitClicked" />
+            <Button Grid.Column="2" Text="Tiếp" Style="{StaticResource SecondaryButton}" Clicked="OnNextClicked" />
+        </Grid>
+
+        <Grid x:Name="LoadingOverlay" Grid.RowSpan="3" IsVisible="False" BackgroundColor="#66000000">
+            <Frame Padding="20" CornerRadius="12" BackgroundColor="White" HorizontalOptions="Center" VerticalOptions="Center" WidthRequest="280">
+                <VerticalStackLayout Spacing="12">
+                    <ActivityIndicator IsRunning="True" Color="#1A237E" />
+                    <Label Text="Đang tải câu hỏi..." HorizontalOptions="Center" TextColor="#1A237E" FontAttributes="Bold" />
+                    <Grid HeightRequest="12" WidthRequest="220">
+                        <BoxView Color="#ECECEC" />
+                        <BoxView x:Name="ShimmerBar1" Color="#FFFFFF" WidthRequest="72" HorizontalOptions="Start" Opacity="0.75" />
+                    </Grid>
+                    <Grid HeightRequest="12" WidthRequest="190">
+                        <BoxView Color="#ECECEC" />
+                        <BoxView x:Name="ShimmerBar2" Color="#FFFFFF" WidthRequest="72" HorizontalOptions="Start" Opacity="0.75" />
+                    </Grid>
+                    <Grid HeightRequest="12" WidthRequest="210">
+                        <BoxView Color="#ECECEC" />
+                        <BoxView x:Name="ShimmerBar3" Color="#FFFFFF" WidthRequest="72" HorizontalOptions="Start" Opacity="0.75" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+        </Grid>
+    </Grid>
+</ContentPage>
+

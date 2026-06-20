@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="appBLXgiaothong.AccountPage"
+             Title="Tài khoản">
+
+    <VerticalStackLayout Padding="16" Spacing="12">
+        <Label Text="Tài khoản" Style="{StaticResource TitleLabel}" />
+        <Frame Style="{StaticResource CardFrame}">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Thông tin" FontAttributes="Bold" />
+                <Label x:Name="MeLabel" Text="..." TextColor="Gray" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <Label Text="Bảo mật" Style="{StaticResource SectionLabel}" />
+        <Button Text="Phiên đăng nhập" Style="{StaticResource OutlineButton}" Clicked="OnSessionsClicked" />
+        <Button x:Name="AdminButton" Text="Quản trị người dùng" Style="{StaticResource OutlineButton}" IsVisible="False" Clicked="OnAdminClicked" />
+        <Button Text="Liên kết Google" Style="{StaticResource OutlineButton}" Clicked="OnLinkGoogleClicked" />
+        <Button Text="Đổi mật khẩu" Style="{StaticResource OutlineButton}" Clicked="OnChangePasswordClicked" />
+        <Button Text="Đăng xuất" Style="{StaticResource DangerButton}" Clicked="OnLogoutClicked" />
+    </VerticalStackLayout>
+</ContentPage>
+

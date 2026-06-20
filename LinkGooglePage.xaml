@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="appBLXgiaothong.LinkGooglePage"
+             Title="Link Google">
+
+    <VerticalStackLayout Padding="16" Spacing="12">
+        <Label Text="Liên kết Google" Style="{StaticResource TitleLabel}" />
+        <Frame Style="{StaticResource CardFrame}">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Bạn cần đăng nhập bằng mật khẩu trước, sau đó bấm nút dưới để liên kết Google." Style="{StaticResource HintLabel}" />
+                <Button x:Name="btnLinkGoogle" Text="Liên kết Google" Style="{StaticResource PrimaryButton}" Clicked="OnLinkClicked" />
+            </VerticalStackLayout>
+        </Frame>
+    </VerticalStackLayout>
+</ContentPage>
+

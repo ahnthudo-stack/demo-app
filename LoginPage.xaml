@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="appBLXgiaothong.LoginPage"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="24" Spacing="16">
+                <Image Source="dotnet_bot.png" HeightRequest="88" HorizontalOptions="Center" />
+                <Label Text="Đăng nhập" Style="{StaticResource TitleLabel}" HorizontalOptions="Center"/>
+                <Label Text="Hãy đăng nhập để lưu lịch sử làm bài và câu sai." Style="{StaticResource HintLabel}" HorizontalTextAlignment="Center"/>
+
+                <Frame Style="{StaticResource CardFrame}">
+                    <VerticalStackLayout Spacing="12">
+                        <Entry x:Name="txtEmail"
+                               Placeholder="Username (hoặc email nếu bạn dùng email làm username)"
+                               Keyboard="Default" />
+
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <Entry x:Name="txtPassword"
+                                   Grid.Column="0"
+                                   Placeholder="Mật khẩu"
+                                   IsPassword="True" />
+
+                            <Button x:Name="btnTogglePassword"
+                                    Grid.Column="1"
+                                    Text="Hiện"
+                                    Style="{StaticResource SecondaryButton}"
+                                    WidthRequest="72"
+                                    HeightRequest="44"
+                                    Clicked="OnTogglePasswordClicked" />
+                        </Grid>
+
+                        <Button Text="Đăng nhập" Style="{StaticResource PrimaryButton}" Clicked="OnLoginClicked" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="6">
+                    <Label Text="Chưa có tài khoản?" Style="{StaticResource HintLabel}" />
+                    <Label Text="Đăng ký ngay" TextColor="{StaticResource Primary}" FontAttributes="Bold">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnGoToRegisterClicked" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </HorizontalStackLayout>
+
+                <Label Text="Hoặc" HorizontalOptions="Center" Style="{StaticResource HintLabel}" />
+
+                <Button x:Name="btnGoogleLogin"
+                        Text="Tiếp tục với Google"
+                        Style="{StaticResource OutlineButton}"
+                        Clicked="OnGoogleLoginClicked" />
+
+                <Button Text="Tiếp tục với Facebook"
+                        Style="{StaticResource OutlineButton}"
+                        Clicked="OnFacebookLoginClicked" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

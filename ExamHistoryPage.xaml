@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="appBLXgiaothong.ExamHistoryPage"
+             Title="Lịch sử thi">
+
+    <VerticalStackLayout Padding="16" Spacing="12">
+        <Label Text="Lịch sử thi" Style="{StaticResource TitleLabel}" />
+        <Label Text="Theo dõi kết quả Đậu/Rớt và xem lại các lần thi gần nhất." Style="{StaticResource HintLabel}" />
+
+        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+            <Frame Style="{StaticResource CardFrame}" Padding="10">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="Tổng lần thi" FontSize="12" TextColor="Gray" />
+                    <Label x:Name="TotalCountLabel" Text="0" FontSize="20" FontAttributes="Bold" />
+                </VerticalStackLayout>
+            </Frame>
+            <Frame Grid.Column="1" Style="{StaticResource CardFrame}" Padding="10" BackgroundColor="{StaticResource TopicTheoryBg}">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="Đậu" FontSize="12" TextColor="{StaticResource Success}" />
+                    <Label x:Name="PassedCountLabel" Text="0" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource Success}" />
+                </VerticalStackLayout>
+            </Frame>
+            <Frame Grid.Column="2" Style="{StaticResource CardFrame}" Padding="10" BackgroundColor="{StaticResource TopicQuestionBg}">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="Rớt" FontSize="12" TextColor="{StaticResource Danger}" />
+                    <Label x:Name="FailedCountLabel" Text="0" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource Danger}" />
+                </VerticalStackLayout>
+            </Frame>
+        </Grid>
+
+        <HorizontalStackLayout Spacing="8">
+            <Button x:Name="AllFilterButton" Text="Tất cả" Style="{StaticResource SecondaryButton}" Clicked="OnAllFilterClicked" />
+            <Button x:Name="PassedFilterButton" Text="Chỉ Đậu" Style="{StaticResource OutlineButton}" Clicked="OnPassedFilterClicked" />
+            <Button x:Name="FailedFilterButton" Text="Chỉ Rớt" Style="{StaticResource OutlineButton}" Clicked="OnFailedFilterClicked" />
+        </HorizontalStackLayout>
+
+        <Label x:Name="SummaryLabel" Text="..." Style="{StaticResource HintLabel}" />
+        <ActivityIndicator x:Name="LoadingIndicator" IsVisible="False" IsRunning="False" />
+        <Label x:Name="EmptyLabel" Text="Chưa có dữ liệu lịch sử thi." Style="{StaticResource HintLabel}" IsVisible="False" />
+
+        <CollectionView x:Name="HistoryList" SelectionMode="Single" SelectionChanged="OnSelected">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Style="{StaticResource CardFrame}" Margin="0,6">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding Title}" FontAttributes="Bold" />
+                            <Label Text="{Binding Status}" TextColor="{Binding StatusColor}" FontAttributes="Bold" />
+                            <Label Text="{Binding Meta}" FontSize="12" TextColor="Gray" />
+                            <HorizontalStackLayout Spacing="8" Margin="0,6,0,0">
+                                <Button Text="Xem chi tiết"
+                                        Style="{StaticResource SecondaryButton}"
+                                        Padding="10,6"
+                                        Clicked="OnViewDetailClicked"
+                                        CommandParameter="{Binding .}" />
+                                <Button Text="Ôn sai của bài này"
+                                        Style="{StaticResource OutlineButton}"
+                                        Padding="10,6"
+                                        Clicked="OnRedoWrongFromHistoryClicked"
+                                        CommandParameter="{Binding .}" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>
+

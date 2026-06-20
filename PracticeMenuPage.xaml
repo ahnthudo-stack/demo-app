@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="appBLXgiaothong.PracticeMenuPage"
+             Title="Luyện tập">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <Label Text="Luyện tập" Style="{StaticResource TitleLabel}" />
+
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Hạng bằng" FontAttributes="Bold" />
+                    <Picker x:Name="LicensePicker" />
+                    <Label Text="Chọn đúng hạng bằng để ra nội dung phù hợp." Style="{StaticResource HintLabel}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label Text="Luyện lý thuyết" Style="{StaticResource SectionLabel}" />
+
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" Padding="6" BackgroundColor="{StaticResource TopicTheoryBg}">
+                        <Image Source="ic_theory.svg" HeightRequest="28" WidthRequest="28" VerticalOptions="Center" />
+                        <Button Grid.Column="1"
+                                Text="Học lý thuyết (chương 1-5)"
+                                Style="{StaticResource SecondaryButton}"
+                                TextColor="{StaticResource TopicTheoryText}"
+                                BackgroundColor="Transparent"
+                                Clicked="OnTheoryQuestionsClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label Text="Luyện nhanh" Style="{StaticResource SectionLabel}" />
+            <Button Text="Câu điểm liệt" Style="{StaticResource OutlineButton}" Clicked="OnCriticalClicked" />
+            <Button Text="Câu đã làm sai (cần đăng nhập)" Style="{StaticResource OutlineButton}" Clicked="OnWrongClicked" />
+            <Label Text="Biển báo và Sa hình đã có khu vực riêng ở màn hình Trang chủ để tra cứu/luyện chuyên sâu." Style="{StaticResource HintLabel}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
+
